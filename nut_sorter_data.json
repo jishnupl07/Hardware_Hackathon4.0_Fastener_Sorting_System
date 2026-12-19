@@ -1,0 +1,918 @@
+{
+  "products": [
+    {
+      "id": "20261219032538906947",
+      "name": "chair",
+      "code": "",
+      "requirements": {
+        "M3": 1,
+        "M4": 3
+      }
+    }
+  ],
+  "bin_config": {
+    "feed_bin": 0,
+    "M3": 1,
+    "M4": 2,
+    "reject": 3,
+    "overflow": 4
+  },
+  "active_mode": "AUTO",
+  "automatic": {
+    "status": "STOPPED",
+    "sorted": {
+      "M3": 0,
+      "M4": 0,
+      "REJECT": 0,
+      "OVERFLOW": 0,
+      "NONE": 0
+    },
+    "started_at": "2026-12-19T12:17:14"
+  },
+  "sequential": {
+    "session_id": "S20261219032547",
+    "product_id": "20261219032538906947",
+    "product_name": "chair",
+    "requirements": {
+      "M3": 1,
+      "M4": 3
+    },
+    "counts": {
+      "M3": 0,
+      "M4": 0,
+      "UNCERTAIN": 1,
+      "NONE": 2,
+      "OVERFLOW": 0
+    },
+    "status": "STOPPED",
+    "started_at": "2026-12-19T03:25:47",
+    "last_cycle": 5,
+    "last_class": "NONE",
+    "last_image": "capture_00000005_20261219_032615_720685.jpg",
+    "stopped_at": "2026-12-19T03:26:20"
+  },
+  "batch": {
+    "batch_id": "B20261219034043",
+    "status": "STOPPED",
+    "started_at": "2026-12-19T03:40:43",
+    "kits": [
+      {
+        "kit_id": "chair-001",
+        "product_id": "20261219032538906947",
+        "product_name": "chair",
+        "product_code": "",
+        "kit_number_for_product": 1,
+        "requirements": {
+          "M3": 1,
+          "M4": 3
+        },
+        "counts": {
+          "M3": 0,
+          "M4": 0
+        },
+        "status": "PENDING",
+        "created_at": "2026-12-19T03:40:43"
+      }
+    ],
+    "physical_counts": {
+      "M3": 0,
+      "M4": 0,
+      "REJECT": 0,
+      "OVERFLOW": 0,
+      "NONE": 0
+    },
+    "stopped_at": "2026-12-19T03:40:43"
+  },
+  "history": [
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_032435_071502.jpg",
+      "time": "2026-12-19T03:24:35"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_032451_260250.jpg",
+      "time": "2026-12-19T03:24:51"
+    },
+    {
+      "cycle_id": 3,
+      "mode": "SEQUENTIAL",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000003_20261219_032555_473564.jpg",
+      "time": "2026-12-19T03:25:55"
+    },
+    {
+      "cycle_id": 4,
+      "mode": "SEQUENTIAL",
+      "class": "UNKNOWN",
+      "bin": 4,
+      "outcome": "REJECT",
+      "kit_id": null,
+      "image": "capture_00000004_20261219_032605_869551.jpg",
+      "time": "2026-12-19T03:26:05"
+    },
+    {
+      "cycle_id": 5,
+      "mode": "SEQUENTIAL",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000005_20261219_032615_720685.jpg",
+      "time": "2026-12-19T03:26:15"
+    },
+    {
+      "cycle_id": 7,
+      "mode": "MULTI",
+      "class": "UNKNOWN",
+      "bin": 4,
+      "outcome": "REJECT",
+      "kit_id": null,
+      "image": "capture_00000007_20261219_032645_875757.jpg",
+      "time": "2026-12-19T03:26:45"
+    },
+    {
+      "cycle_id": 8,
+      "mode": "MULTI",
+      "class": "M4",
+      "bin": 3,
+      "outcome": "ALLOCATED",
+      "kit_id": "chair-001",
+      "image": "capture_00000008_20261219_032657_224251.jpg",
+      "time": "2026-12-19T03:26:57"
+    },
+    {
+      "cycle_id": 9,
+      "mode": "MULTI",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000009_20261219_032710_020595.jpg",
+      "time": "2026-12-19T03:27:10"
+    },
+    {
+      "cycle_id": 10,
+      "mode": "MULTI",
+      "class": "M4",
+      "bin": 3,
+      "outcome": "ALLOCATED",
+      "kit_id": "chair-001",
+      "image": "capture_00000010_20261219_032722_604387.jpg",
+      "time": "2026-12-19T03:27:22"
+    },
+    {
+      "cycle_id": 11,
+      "mode": "MULTI",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000011_20261219_032733_128807.jpg",
+      "time": "2026-12-19T03:27:33"
+    },
+    {
+      "cycle_id": 12,
+      "mode": "MULTI",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000012_20261219_032751_734339.jpg",
+      "time": "2026-12-19T03:27:51"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_033816_721462.jpg",
+      "time": "2026-12-19T03:38:16"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_033830_325619.jpg",
+      "time": "2026-12-19T03:38:30"
+    },
+    {
+      "cycle_id": 3,
+      "mode": "MULTI",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000003_20261219_033941_830806.jpg",
+      "time": "2026-12-19T03:39:41"
+    },
+    {
+      "cycle_id": 4,
+      "mode": "MULTI",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000004_20261219_034022_029796.jpg",
+      "time": "2026-12-19T03:40:22"
+    },
+    {
+      "cycle_id": 5,
+      "mode": "MULTI",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NO_ACTIVE_BATCH",
+      "kit_id": null,
+      "image": "capture_00000005_20261219_034047_964065.jpg",
+      "time": "2026-12-19T03:40:47"
+    },
+    {
+      "cycle_id": 6,
+      "mode": "MULTI",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NO_ACTIVE_BATCH",
+      "kit_id": null,
+      "image": "capture_00000006_20261219_034110_755681.jpg",
+      "time": "2026-12-19T03:41:10"
+    },
+    {
+      "cycle_id": 7,
+      "mode": "MULTI",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NO_ACTIVE_BATCH",
+      "kit_id": null,
+      "image": "capture_00000007_20261219_034121_282459.jpg",
+      "time": "2026-12-19T03:41:21"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_040557_846009.jpg",
+      "time": "2026-12-19T04:05:57"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_040607_974522.jpg",
+      "time": "2026-12-19T04:06:07"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_042218_900980.jpg",
+      "time": "2026-12-19T04:22:18"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_042229_026133.jpg",
+      "time": "2026-12-19T04:22:29"
+    },
+    {
+      "cycle_id": 3,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000003_20261219_042242_315356.jpg",
+      "time": "2026-12-19T04:22:42"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_042508_981737.jpg",
+      "time": "2026-12-19T04:25:08"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_042520_942643.jpg",
+      "time": "2026-12-19T04:25:20"
+    },
+    {
+      "cycle_id": 3,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000003_20261219_042543_507837.jpg",
+      "time": "2026-12-19T04:25:43"
+    },
+    {
+      "cycle_id": 4,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000004_20261219_042608_069174.jpg",
+      "time": "2026-12-19T04:26:08"
+    },
+    {
+      "cycle_id": 5,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000005_20261219_042615_163101.jpg",
+      "time": "2026-12-19T04:26:15"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_042900_952530.jpg",
+      "time": "2026-12-19T04:29:00"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_042911_259203.jpg",
+      "time": "2026-12-19T04:29:11"
+    },
+    {
+      "cycle_id": 3,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000003_20261219_042919_172122.jpg",
+      "time": "2026-12-19T04:29:19"
+    },
+    {
+      "cycle_id": 4,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000004_20261219_043016_101102.jpg",
+      "time": "2026-12-19T04:30:16"
+    },
+    {
+      "cycle_id": 5,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000005_20261219_043023_996221.jpg",
+      "time": "2026-12-19T04:30:23"
+    },
+    {
+      "cycle_id": 6,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000006_20261219_043030_499127.jpg",
+      "time": "2026-12-19T04:30:30"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "UNKNOWN",
+      "bin": 4,
+      "outcome": "REJECT",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_043530_382041.jpg",
+      "time": "2026-12-19T04:35:30"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_043542_053877.jpg",
+      "time": "2026-12-19T04:35:42"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_044836_571427.jpg",
+      "time": "2026-12-19T04:48:36"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_044851_585613.jpg",
+      "time": "2026-12-19T04:48:51"
+    },
+    {
+      "cycle_id": 3,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000003_20261219_044904_837008.jpg",
+      "time": "2026-12-19T04:49:04"
+    },
+    {
+      "cycle_id": 4,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000004_20261219_045028_119865.jpg",
+      "time": "2026-12-19T04:50:28"
+    },
+    {
+      "cycle_id": 5,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000005_20261219_045033_679824.jpg",
+      "time": "2026-12-19T04:50:33"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "M4",
+      "bin": 3,
+      "outcome": "SORTED",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_050110_022741.jpg",
+      "time": "2026-12-19T05:01:10"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "M4",
+      "bin": 3,
+      "outcome": "SORTED",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_050117_886839.jpg",
+      "time": "2026-12-19T05:01:17"
+    },
+    {
+      "cycle_id": 3,
+      "mode": "AUTO",
+      "class": "UNKNOWN",
+      "bin": 4,
+      "outcome": "REJECT",
+      "kit_id": null,
+      "image": "capture_00000003_20261219_050127_545187.jpg",
+      "time": "2026-12-19T05:01:27"
+    },
+    {
+      "cycle_id": 4,
+      "mode": "AUTO",
+      "class": "UNKNOWN",
+      "bin": 4,
+      "outcome": "REJECT",
+      "kit_id": null,
+      "image": "capture_00000004_20261219_050219_058362.jpg",
+      "time": "2026-12-19T05:02:19"
+    },
+    {
+      "cycle_id": 5,
+      "mode": "AUTO",
+      "class": "UNKNOWN",
+      "bin": 4,
+      "outcome": "REJECT",
+      "kit_id": null,
+      "image": "capture_00000005_20261219_050226_383142.jpg",
+      "time": "2026-12-19T05:02:26"
+    },
+    {
+      "cycle_id": 6,
+      "mode": "AUTO",
+      "class": "UNKNOWN",
+      "bin": 4,
+      "outcome": "REJECT",
+      "kit_id": null,
+      "image": "capture_00000006_20261219_050233_181885.jpg",
+      "time": "2026-12-19T05:02:33"
+    },
+    {
+      "cycle_id": 7,
+      "mode": "AUTO",
+      "class": "UNKNOWN",
+      "bin": 4,
+      "outcome": "REJECT",
+      "kit_id": null,
+      "image": "capture_00000007_20261219_050240_968541.jpg",
+      "time": "2026-12-19T05:02:40"
+    },
+    {
+      "cycle_id": 8,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000008_20261219_050247_007293.jpg",
+      "time": "2026-12-19T05:02:47"
+    },
+    {
+      "cycle_id": 9,
+      "mode": "AUTO",
+      "class": "M3",
+      "bin": 2,
+      "outcome": "SORTED",
+      "kit_id": null,
+      "image": "capture_00000009_20261219_050353_770359.jpg",
+      "time": "2026-12-19T05:03:53"
+    },
+    {
+      "cycle_id": 10,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000010_20261219_050403_507026.jpg",
+      "time": "2026-12-19T05:04:03"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_090337_813681.jpg",
+      "time": "2026-12-19T09:03:37"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_090343_560662.jpg",
+      "time": "2026-12-19T09:03:43"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_100944_496953.jpg",
+      "time": "2026-12-19T10:09:44"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_100954_441356.jpg",
+      "time": "2026-12-19T10:09:54"
+    },
+    {
+      "cycle_id": 3,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000003_20261219_101002_966960.jpg",
+      "time": "2026-12-19T10:10:02"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_102308_655760.jpg",
+      "time": "2026-12-19T10:23:08"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_102325_442788.jpg",
+      "time": "2026-12-19T10:23:25"
+    },
+    {
+      "cycle_id": 3,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NO_ACTIVE_OPERATION",
+      "kit_id": null,
+      "image": "capture_00000003_20261219_102340_969881.jpg",
+      "time": "2026-12-19T10:23:40"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_111159_679188.jpg",
+      "time": "2026-12-19T11:11:59"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_111206_940623.jpg",
+      "time": "2026-12-19T11:12:06"
+    },
+    {
+      "cycle_id": 3,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000003_20261219_111214_574299.jpg",
+      "time": "2026-12-19T11:12:14"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_111759_890980.jpg",
+      "time": "2026-12-19T11:18:00"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_111806_403082.jpg",
+      "time": "2026-12-19T11:18:06"
+    },
+    {
+      "cycle_id": 3,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000003_20261219_111812_316707.jpg",
+      "time": "2026-12-19T11:18:12"
+    },
+    {
+      "cycle_id": 4,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000004_20261219_111850_790344.jpg",
+      "time": "2026-12-19T11:18:50"
+    },
+    {
+      "cycle_id": 5,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000005_20261219_111857_771920.jpg",
+      "time": "2026-12-19T11:18:57"
+    },
+    {
+      "cycle_id": 6,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000006_20261219_111907_337527.jpg",
+      "time": "2026-12-19T11:19:07"
+    },
+    {
+      "cycle_id": 7,
+      "mode": "AUTO",
+      "class": "M4",
+      "bin": 3,
+      "outcome": "SORTED",
+      "kit_id": null,
+      "image": "capture_00000007_20261219_111940_871412.jpg",
+      "time": "2026-12-19T11:19:40"
+    },
+    {
+      "cycle_id": 8,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000008_20261219_111952_083154.jpg",
+      "time": "2026-12-19T11:19:52"
+    },
+    {
+      "cycle_id": 9,
+      "mode": "AUTO",
+      "class": "UNKNOWN",
+      "bin": 4,
+      "outcome": "REJECT",
+      "kit_id": null,
+      "image": "capture_00000009_20261219_112003_622272.jpg",
+      "time": "2026-12-19T11:20:03"
+    },
+    {
+      "cycle_id": 10,
+      "mode": "AUTO",
+      "class": "M3",
+      "bin": 2,
+      "outcome": "SORTED",
+      "kit_id": null,
+      "image": "capture_00000010_20261219_112011_795574.jpg",
+      "time": "2026-12-19T11:20:11"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_115143_217412.jpg",
+      "time": "2026-12-19T11:51:43"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_120755_106431.jpg",
+      "time": "2026-12-19T12:07:55"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "M3",
+      "bin": 2,
+      "outcome": "SORTED",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_120806_006281.jpg",
+      "time": "2026-12-19T12:08:06"
+    },
+    {
+      "cycle_id": 3,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000003_20261219_120822_136656.jpg",
+      "time": "2026-12-19T12:08:22"
+    },
+    {
+      "cycle_id": 1,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000001_20261219_121005_575994.jpg",
+      "time": "2026-12-19T12:10:05"
+    },
+    {
+      "cycle_id": 2,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000002_20261219_121015_683813.jpg",
+      "time": "2026-12-19T12:10:15"
+    },
+    {
+      "cycle_id": 3,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NONE",
+      "kit_id": null,
+      "image": "capture_00000003_20261219_121033_133125.jpg",
+      "time": "2026-12-19T12:10:33"
+    },
+    {
+      "cycle_id": 5,
+      "mode": "AUTO",
+      "class": "M4",
+      "bin": 4,
+      "outcome": "NO_ACTIVE_OPERATION",
+      "kit_id": null,
+      "image": "capture_00000005_20261219_121223_923612.jpg",
+      "time": "2026-12-19T12:12:23"
+    },
+    {
+      "cycle_id": 6,
+      "mode": "AUTO",
+      "class": "UNKNOWN",
+      "bin": 4,
+      "outcome": "NO_ACTIVE_OPERATION",
+      "kit_id": null,
+      "image": "capture_00000006_20261219_121245_416134.jpg",
+      "time": "2026-12-19T12:12:45"
+    },
+    {
+      "cycle_id": 7,
+      "mode": "AUTO",
+      "class": "UNKNOWN",
+      "bin": 4,
+      "outcome": "NO_ACTIVE_OPERATION",
+      "kit_id": null,
+      "image": "capture_00000007_20261219_121302_960163.jpg",
+      "time": "2026-12-19T12:13:02"
+    },
+    {
+      "cycle_id": 8,
+      "mode": "AUTO",
+      "class": "NONE",
+      "bin": 4,
+      "outcome": "NO_ACTIVE_OPERATION",
+      "kit_id": null,
+      "image": "capture_00000008_20261219_121334_375607.jpg",
+      "time": "2026-12-19T12:13:34"
+    }
+  ]
+}
