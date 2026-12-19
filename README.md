@@ -6,22 +6,51 @@ An integrated **M3 / M4 fastener sorting and kitting machine** combining a custo
 
 ---
 
+## Team Photo
+
+![Team Photo](docs/images/team-photo.jpg)
+
+**Team of Computer Science Department from SSN College of Engineering.**
+
+---
+
+## Build Photos
+
+| Build Photo 1 | Build Photo 2 |
+| :---: | :---: |
+| ![Build Photo 1](docs/images/build-01.jpg) | ![Build Photo 2](docs/images/build-02.jpg) |
+
+| Build Photo 3 | Build Photo 4 |
+| :---: | :---: |
+| ![Build Photo 3](docs/images/build-03.jpg) | ![Build Photo 4](docs/images/build-04.jpg) |
+
+---
+
+## PCB
+
+![PCB](docs/images/pcb.jpg)
+
+---
+
 ## Table of Contents
 
-1. [System Overview](#system-overview)
-2. [Mechanical Architecture (CAD Renders)](#mechanical-architecture-cad-renders)
-3. [Electrical Architecture & Carrier PCB (Rev F)](#electrical-architecture--carrier-pcb-rev-f)
-4. [Software & Control Architecture](#software--control-architecture)
-5. [Repository Structure](#repository-structure)
-6. [Quick Start — Backend & Dashboard](#quick-start--backend--dashboard)
-7. [Firmware Setup & Flashing (ESP32-CAM)](#firmware-setup--flashing-esp32-cam)
-8. [Operating Modes & Five-Bin Setup](#operating-modes--five-bin-setup)
-9. [API & Communication Protocol](#api--communication-protocol)
-10. [Vision Classifier Calibration (M3 / M4)](#vision-classifier-calibration-m3--m4)
-11. [Bench Commissioning & Safety Checklist](#bench-commissioning--safety-checklist)
-12. [Troubleshooting](#troubleshooting)
-13. [Known Limitations](#known-limitations)
-14. [Further Documentation](#further-documentation)
+1. [Team Photo](#team-photo)
+2. [Build Photos](#build-photos)
+3. [PCB](#pcb)
+4. [System Overview](#system-overview)
+5. [Mechanical Architecture (CAD Renders)](#mechanical-architecture-cad-renders)
+6. [Electrical Architecture & Carrier PCB (Rev F)](#electrical-architecture--carrier-pcb-rev-f)
+7. [Software & Control Architecture](#software--control-architecture)
+8. [Repository Structure](#repository-structure)
+9. [Quick Start — Backend & Dashboard](#quick-start--backend--dashboard)
+10. [Firmware Setup & Flashing (ESP32-CAM)](#firmware-setup--flashing-esp32-cam)
+11. [Operating Modes & Five-Bin Setup](#operating-modes--five-bin-setup)
+12. [API & Communication Protocol](#api--communication-protocol)
+13. [Vision Classifier Calibration (M3 / M4)](#vision-classifier-calibration-m3--m4)
+14. [Bench Commissioning & Safety Checklist](#bench-commissioning--safety-checklist)
+15. [Troubleshooting](#troubleshooting)
+16. [Known Limitations](#known-limitations)
+17. [Further Documentation](#further-documentation)
 
 ---
 
