@@ -88,8 +88,9 @@ Running FirmGen on the laptop during build/integration lets the team iterate qui
 14. [Vision Classifier Calibration (M3 / M4)](#vision-classifier-calibration-m3--m4)
 15. [Bench Commissioning & Safety Checklist](#bench-commissioning--safety-checklist)
 16. [Troubleshooting](#troubleshooting)
-17. [Known Limitations](#known-limitations)
-18. [Further Documentation](#further-documentation)
+17. [Bugs / Failures](#bugs--failures)
+18. [Known Limitations](#known-limitations)
+19. [Further Documentation](#further-documentation)
 
 ---
 
@@ -446,6 +447,59 @@ Before running with live actuators, follow the **Rev F schematic** notes and Sta
 | Mode switch returns HTTP `409` | ESP32 not in `IDLE`, stale report (> 3 s), or active operation running | Keep the dashboard open so it polls `/status`, stop any running operation, and ensure ESP32 reports `IDLE`. |
 | `camera init blocked: PSRAM not detected` | Wrong Arduino board selected | Select **AI Thinker ESP32-CAM** (or a board option with PSRAM enabled). |
 | Frequent `UNKNOWN` classifications | Lighting glare, multiple nuts on disc, or camera height changed | Check `captured_images/`, adjust diffuse lighting, verify single-nut dispensing, or retune `WOOD_MIN_B`, `METAL_MAX_B`, and `M3_M4_DIAMETER_THRESHOLD` in `classifier.py`. |
+
+---
+
+## Bugs / Failures
+
+During development and bench integration, we encountered four major failure areas. Below is a brief summary of each issue along with an illustration of the root cause and fix.
+
+### 1. WebSocket Error
+
+Real-time WebSocket connections between the **ESP32-CAM**, **backend**, and **browser dashboard** frequently dropped or failed to establish due to Wi-Fi instability, blocking tasks on the ESP32, or mismatched URL/origin settings. This left the UI stuck in a disconnected or stale state until refreshed.
+
+```mermaid
+flowchart LR
+    UI["Dashboard / Client"] -->|"WS Connect"| WS["WebSocket Endpoint"]
+    WS -.->|"Drop / Timeout\n(Wi-Fi blip or blocking task)"| ERR["Connection Closed\n(Stale UI State)"]
+    ERR -->|"Fix"| FIX["Use Stateless HTTP REST\n+ Heartbeat / Retry Polling"]
+```
+
+### 2. Camera Upload Failure
+
+Raw JPEG uploads from the ESP32-CAM failed intermittently when frames were truncated (missing JPEG end marker `0xFF 0xD9`), timed out waiting on the server, or hit mismatched header/URL formats (`X-Cycle-ID`, wrong laptop LAN IP, or firewall blocks).
+
+```mermaid
+flowchart LR
+    CAM["ESP32-CAM\n(Capture Frame)"] -->|"HTTP POST JPEG"| SRV["FastAPI Backend"]
+    CAM -.->|"Truncated Frame / Timeout\nWrong IP or Missing Header"| FAIL["Upload Rejected\n(HTTP 400 / Timeout)"]
+    FAIL -->|"Fix"| OK["Validate SOI (FFD8) & EOI (FFD9)\n+ Check X-Cycle-ID & Return Early"]
+```
+
+### 3. USB-to-TTL Converter Issues
+
+Flashing and reading serial logs from the **AI-Thinker ESP32-CAM** required an external USB-to-TTL adapter, which caused frequent upload failures from swapped `TX`/`RX` lines, forgetting to pull `IO0` to `GND` for bootloader mode, missing common `GND`, or brownouts from an underpowered `5 V` USB rail.
+
+```mermaid
+flowchart LR
+    PC["Laptop USB"] --> TTL["USB-to-TTL Adapter"]
+    TTL -->|"TX -> RX (U0R)"| ESP["ESP32-CAM"]
+    TTL -->|"RX <- TX (U0T)"| ESP
+    TTL -->|"5V + Common GND"| ESP
+    GND["GND"] -.->|"Bridge for Flashing\nRemove to Run"| IO0["IO0 Pin"]
+```
+
+### 4. Modelling Mistakes
+
+Early mechanical CAD models required multiple revisions due to clearance and alignment issues—such as tight tolerances around the rotary dispensing disc, fasteners snagging on the hopper throat/shutter edge, misaligned drop-tube openings, and mounting cutouts that did not match the actual **ESP32-CAM**, servos, or carrier PCB dimensions.
+
+```mermaid
+flowchart TD
+    CAD["Initial CAD Model"] -->|"Issue"| M1["Tight Disc / Shutter Clearance\n(Fastener Jamming)"]
+    CAD -->|"Issue"| M2["Misaligned Drop Tube & Bins"]
+    CAD -->|"Issue"| M3["PCB / Camera Mount\nDimensional Mismatch"]
+    M1 & M2 & M3 -->|"Fix"| REV["Measure Real Hardware,\nAdd Tolerances & Revise Frame"]
+```
 
 ---
 
