@@ -1,0 +1,55 @@
+| ESP32-CAM pin | Connected to |
+|---|---|
+| 5V | Buck 1 OUT+ |
+| GND | Buck 1 OUT− and breadboard common GND |
+| 3V3 | Motor driver VCC, STBY and AIN1 |
+| GPIO 12 | Motor driver PWMA |
+| GPIO 13 | Servo 1 orange wire |
+| GPIO 14 | Servo 2 orange wire |
+| GPIO 2 | Limit switch 1 NO — currently disconnected |
+| GPIO 15 | Limit switch 2 NO — currently disconnected |
+| GPIO 0 | Leave disconnected during normal operation |
+| GPIO 4 | Unused |
+| GPIO 16 | Unused |
+| U0R (RX) | USB-TTL TX during programming |
+| U0T (TX) | USB-TTL RX during programming |
+| DC jack terminal | Connected to |
+|---|---|
+| Positive | Buck 1 IN+, Buck 2 IN+, Buck 3 IN+ |
+| Negative | Buck 1 IN−, Buck 2 IN−, Buck 3 IN− |
+| Third switched terminal | Leave disconnected |
+| Pin | Buck 1 | Buck 2 | Buck 3 |
+|---|---|---|---|
+| IN+ | DC jack +24V | DC jack +24V | DC jack +24V |
+| IN− | DC jack GND | DC jack GND | DC jack GND |
+| OUT+ | ESP32 5V | Both servo red wires | Motor driver VM |
+| OUT− | ESP32 GND | Both servo brown wires | Motor driver GND beside VM |
+| Output voltage | 5V | 5V | BO motor rated voltage |
+| Motor driver pin | Connected to |
+|---|---|
+| PWMA | ESP32 GPIO 12 |
+| AIN2 | Common GND |
+| AIN1 | ESP32 3V3 |
+| BIN1 | Common GND |
+| BIN2 | Common GND |
+| PWMB | Common GND |
+| VCC | ESP32 3V3 |
+| GND beside VCC | Common GND |
+| STBY | ESP32 3V3 |
+| VM | Buck 3 OUT+ |
+| GND beside VM | Buck 3 OUT− |
+| AO1 | BO motor wire 1 |
+| AO2 | BO motor wire 2 |
+| GND beside AO2 | Common GND |
+| GND beside BO2 | Common GND |
+| BO2 | Leave disconnected |
+| BO1 | Leave disconnected |
+| BO motor | Connected to |
+|---|---|
+| Terminal 1 | Motor driver AO1 |
+| Terminal 2 | Motor driver AO2 |
+Servo 1 | Wire colour | Connected to |
+|---|---|
+| 🔴 Red | Buck 2 OUT+ |
+| 🟤 Brown | Buck 2 OUT− |
+| 🟠 Orange | ESP32 GPIO 13 |

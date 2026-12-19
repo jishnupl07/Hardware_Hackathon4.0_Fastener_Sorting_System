@@ -1,0 +1,100 @@
+TEAM 41 / PS09 NUT SORTER / TRIAL 4_1_B / REV F ELECTRICAL
+FirmGen hardware context. Read all sections before generating a test.
+
+1. BENCH SETUP AND PARTS
+Direct wires and a breadboard. J and U numbers are references to the optional Rev F carrier.
+
+CURRENT TEST CONFIGURATION
+First request  |  Summarise this wiring and flag conflicts. Wait for a test selection before generating firmware. First planned test is the unloaded gate servo only.
+Already working  |  ESP32-CAM upload and Wi-Fi camera feed were demonstrated. Save the working camera sketch, pin definitions and board settings before replacing firmware.
+Physically absent  |  Both limit switches are disconnected. Reserve GPIO2 and GPIO15. Ignore them during bench tests. No homing, automatic feeding or position assumptions.
+Isolate motor first  |  Before servo tests, unplug power and disconnect both BO motor leads from AO1 and AO2. Insulate them separately. Keep both servo horns off.
+
+COMPONENT INVENTORY
+1 × ESP32S-CAM  |  RHYX-M21-45 camera module. Arduino IDE workflow. Keep the proven board profile. Camera sensor ID and internal pin map are unconfirmed here.
+2 × MG90S  |  Upper inspection gate on shelf 06 moves shutter 07. Lower sorting servo on shelf 05 aims chute 53 toward the five bins.
+1 × BO gearmotor  |  Single shaft, rotary feeding disc 10, bracket 11. Motor voltage, stall current, speed and stopping distance are unrecorded.
+1 × G-MOD TB6612FNG  |  Dual motor driver. Channel A drives one motor in a fixed direction. Channel B is unused.
+2 × limit switches  |  Reserved for disc pickup and delivery positions. Connect only in a later test.
+Power components  |  One 24 V / 2 A DC adapter, one three-lug panel jack and three adjustable LM2596 buck modules. Output readings were checked by the team.
+Programming  |  One GMOD USB-C to TTL converter. Breadboard for low-current signals and ground reference. No extra controller, sensor or servo driver assumed.
+
+2. POWER AND CONTROLLER PIN MAP
+Unplug the adapter before changing wiring. Check polarity and voltage with a meter first.
+
+POWER DISTRIBUTION
+J1 / 24 V input  |  Verified jack positive to all three IN+ pads in parallel. Jack return to each IN−. Insulate the switched lug. Keep 24 V off all load and signal pins.
+U1 / Buck 1  |  OUT+ set to 5.0 V to the verified ESP32-CAM 5V input. OUT− to ESP GND.
+U2 / Buck 2  |  OUT+ set to 5.0 V to both servo positives. OUT− directly to both servo returns. Keep the two 5 V positives separate.
+U3 / Buck 3  |  OUT+ to VM. OUT− directly to GND beside VM. Measured value was not supplied. Confirm motor rating, current and driver limits before enabling the motor.
+Common ground  |  All IN− and OUT−, ESP GND, driver grounds and servo negatives share a reference. Run motor and servo return current directly to their buck terminals.
+Blue rail  |  ESP GND and driver GND beside VCC go to the same continuous blue rail section. Use separate jumpers there for AIN2, BIN1, BIN2 and PWMB. Verify continuity with power off.
+
+J2 / ESP32-CAM • PIN NUMBERS ON THE CARRIER
+J2.1   5V  |  From U1 OUT+ only. Leave programmer power disconnected.
+J2.2   GND  |  Common negative reference, including the breadboard blue rail.
+J2.3   3V3  |  ESP output to driver VCC, STBY and AIN1. No servo power here.
+J2.4   GPIO13  |  Output to gate signal, J4 pin 3.
+J2.5   GPIO14  |  Output to chute signal, J5 pin 3.
+J2.6   GPIO12  |  Output to driver PWMA. Keep low at reset and start at zero duty.
+J2.7   GPIO2  |  Pickup switch input later. Currently open, ignored.
+J2.8   GPIO15  |  Delivery switch input later. Currently open, ignored.
+
+3. DRIVER AND ACTUATOR WIRING
+Match the printed labels on the module. U4 pad numbers refer to the carrier footprint, not the IC.
+
+TB6612FNG • CHIP FACING YOU, PWMA AT TOP LEFT
+TOP    left to right
+PWMA   AIN2   AIN1   BIN1   BIN2   PWMB
+LEFT    top to bottom
+VCC   G   STB
+RIGHT    top to bottom
+VM (round pad)   GND (square pad)
+BOTTOM    left to right
+AO1   AO2   GND   GND   BO2   BO1
+U4.7, .9, .3  |  VCC, STB / STBY and AIN1 all connect to ESP 3V3. They are fixed high. No firmware pins control direction or standby.
+U4.1  |  PWMA to GPIO12 only. With STBY and AIN1 high and AIN2 low, PWM low commands short braking. PWM high drives channel A.
+U4.2, .4, .5, .6  |  AIN2, BIN1, BIN2, PWMB to the common negative rail. Never connect PWM input PWMA to that rail permanently.
+U4.8, .10, .14, .15  |  All four GND pins share ground. Pin 8 is beside VCC. Pin 10 is beside VM. The two bottom GNDs share the motor return.
+U4.11  |  VM to U3 OUT+ only. Keep the direct return to U3 OUT−.
+U4.12, .13 / J3  |  AO1 and AO2 go to separate motor leads when testing the motor. Neither lead goes to GND. BO1 and BO2 (pads 17 and 16) stay open.
+
+SERVO CONNECTORS • CHECK LEAD COLOURS ON THE ACTUAL UNIT
+J4 / Gate  |  1 brown GND   •   2 red U2 +5 V   •   3 orange GPIO13
+J5 / Chute  |  1 brown GND   •   2 red U2 +5 V   •   3 orange GPIO14
+
+4. FIRMGEN TEST BOUNDARIES
+Bench testing only. The laptop vision system, automatic sorting and kitting come later.
+
+FIRMWARE REQUIREMENTS
+Boot state  |  Keep GPIO12 low at reset. Do not add a pull-up. Set motor duty to zero first. No automatic movement on boot, reset, or serial reconnect.
+Shared pins  |  Do not initialise microSD. Preserve camera pins and programming UART. For later combined tests, allocate distinct PWM timers and channels for camera clock, servo pulses and motor PWM.
+Programming link  |  Use the working upload setup. With external 5 V power, leave TTL power disconnected. Use 3.3 V UART logic, shared GND, TX to U0R and RX to U0T. Release GPIO0 from GND before run reset.
+Commands  |  Wait for an explicit start command. Provide STOP and a timeout. Print the selected GPIO and command over serial. A command does not prove physical motion.
+
+TEST ORDER AND PASS CRITERIA
+01   Gate only  |  Motor leads removed. GPIO14 inactive. On command, centre GPIO13 servo at 1500 µs, 50 Hz. Try 1400 and 1600 µs briefly, then centre. Stop for buzzing, binding, heating or brownout.
+02   Chute only  |  Repeat on GPIO14 with GPIO13 inactive. Then test both unloaded. Confirm independent movement and no controller resets. Calibrate actual limits later.
+03   Motor only  |  Verify U3 voltage and stall current compatibility first. With power off reconnect the motor and secure it unloaded. Use one short timed pulse, return to zero, verify stop. No software reverse.
+04   Switches later  |  J6 pin 1 to pickup NO / GPIO2. J7 pin 1 to delivery NO / GPIO15. Both pin 2 contacts to COM / GND. NC open. Enable pull-ups only for switch testing. Released HIGH, pressed LOW. Debounce both.
+05   Integration  |  After switch tests, check camera capture during actuator use. Verify repeatable disc stops and timeouts before fitting the complete mechanism. No automatic cycles with switches absent.
+
+VERIFICATION SCOPE
+Design reference  |  Rev F electrical netlist and Trial 4_1_B assembly. Actual jumper placement, motor voltage, current draw and mechanical clearances require bench checks.
+
+APPENDIX / REV F NETLIST. J6 and J7 are future connections only. J3 must be unplugged for servo tests.
+/24V  J1.1 U1.1 U2.1 U3.1
+/CAM_5V  J2.1 U1.3
+/CHUTE  J2.5 J5.3
+/DRIVE  J2.6 U4.1
+/DROP  J2.8 J7.1
+/GND  J1.2 J2.2 J4.1 J5.1 J6.2 J7.2 U1.2 U1.4 U2.2 U2.4 U3.2 U3.4 U4.10 U4.14 U4.15 U4.2 U4.4 U4.5 U4.6 U4.8
+/LOGIC  J2.3 U4.3 U4.7 U4.9
+/MA  J3.1 U4.12
+/MB  J3.2 U4.13
+/MOTOR_VM  U3.3 U4.11
+/PICKUP  J2.7 J6.1
+/SERVO_5V  J4.2 J5.2 U2.3
+/SHUTTER  J2.4 J4.3
+unconnected-(U4-BO1-Pad17)  U4.17
+unconnected-(U4-BO2-Pad16)  U4.16
