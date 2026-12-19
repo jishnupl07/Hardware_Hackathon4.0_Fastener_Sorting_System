@@ -32,25 +32,64 @@ An integrated **M3 / M4 fastener sorting and kitting machine** combining a custo
 
 ---
 
+## FirmGen Workflow
+
+**Demo Video:** [Watch the FirmGen Walkthrough on YouTube](https://youtu.be/ET80Mbdaw3A?si=XnZOAkw5EtUc4WxR)
+
+Below is the step-by-step workflow used with **FirmGen** to inspect our hardware connections, plan firmware modules, visualize the firmware topology, and verify in the emulator for the `Team41FSS` ESP32 project.
+
+### Step 1: Verify Documented Board Connections
+
+![FirmGen Step 1 — Reading Board Connections](docs/images/firmgen-01-connections.png)
+
+FirmGen reads the uploaded project sources (13 files under `sources/`) and extracts the documented ESP32-CAM connections—mapping the BO motor driver `PWMA` (`GPIO12`), gate servo (`GPIO13`), chute servo (`GPIO14`), existing AI-Thinker camera pins, and driver `STBY` / `AIN1` fixed to `3.3 V`. This ensures the generated test program matches the Rev F carrier PCB wiring before any code is written.
+
+### Step 2: Select Existing Firmware Project & Plan Changes
+
+![FirmGen Step 2 — Selecting Project and Planning](docs/images/firmgen-02-planning.png)
+
+After prompting FirmGen with the test goal, we select the existing `cam_comm_test` project. FirmGen enters the **Planning** stage, inspecting key firmware files (`sorter_platform.h`, `sorter_platform.c`, `overview.md`, `app.c`, `board.h`, `app_config.h`) to map out the implementation before moving to **Coding**, **Building**, **Flashing**, and **Monitoring**.
+
+### Step 3: Inspect Auto-Generated Firmware Topology
+
+![FirmGen Step 3 — Firmware Topology Graph](docs/images/firmgen-03-topology.png)
+
+FirmGen analyzes the project sources (19 files) and builds an interactive **Firmware topology** node graph connecting `Boot / app_main`, `MOTOR GPIO (GPIO 12)`, `WIFI`, `Task sorter_network`, and `Storage Manager`. Selecting any node opens its properties, ports, and runtime metadata in the right-hand inspector.
+
+### Step 4: Preview & Test in the Emulator View
+
+![FirmGen Step 4 — ESP32 Emulator View](docs/images/firmgen-04-emulator.png)
+
+Before flashing physical hardware, FirmGen's **Emulator** tab provides an interactive `ESP32-DevKitC` stand-in (since the emulator does not include an `ESP32_CAM` model directly) with live **Output**, **Signals**, **Tests**, and **Registers** panels. We confirm the target project (`Use cam_comm_test`) and prepare firmware checks alongside the generated task list.
+
+### Step 5: Live Integration on the Bench
+
+![FirmGen Step 5 — Using FirmGen on the Laptop](docs/images/firmgen-05-working.jpg)
+
+Running FirmGen on the laptop during build/integration lets the team iterate quickly on firmware tasks, inspect generated files alongside the physical PCB and chassis assembly, and coordinate testing across hardware and software.
+
+---
+
 ## Table of Contents
 
 1. [Team Photo](#team-photo)
 2. [Build Photos](#build-photos)
 3. [PCB](#pcb)
-4. [System Overview](#system-overview)
-5. [Mechanical Architecture (CAD Renders)](#mechanical-architecture-cad-renders)
-6. [Electrical Architecture & Carrier PCB (Rev F)](#electrical-architecture--carrier-pcb-rev-f)
-7. [Software & Control Architecture](#software--control-architecture)
-8. [Repository Structure](#repository-structure)
-9. [Quick Start — Backend & Dashboard](#quick-start--backend--dashboard)
-10. [Firmware Setup & Flashing (ESP32-CAM)](#firmware-setup--flashing-esp32-cam)
-11. [Operating Modes & Five-Bin Setup](#operating-modes--five-bin-setup)
-12. [API & Communication Protocol](#api--communication-protocol)
-13. [Vision Classifier Calibration (M3 / M4)](#vision-classifier-calibration-m3--m4)
-14. [Bench Commissioning & Safety Checklist](#bench-commissioning--safety-checklist)
-15. [Troubleshooting](#troubleshooting)
-16. [Known Limitations](#known-limitations)
-17. [Further Documentation](#further-documentation)
+4. [FirmGen Workflow](#firmgen-workflow)
+5. [System Overview](#system-overview)
+6. [Mechanical Architecture (CAD Renders)](#mechanical-architecture-cad-renders)
+7. [Electrical Architecture & Carrier PCB (Rev F)](#electrical-architecture--carrier-pcb-rev-f)
+8. [Software & Control Architecture](#software--control-architecture)
+9. [Repository Structure](#repository-structure)
+10. [Quick Start — Backend & Dashboard](#quick-start--backend--dashboard)
+11. [Firmware Setup & Flashing (ESP32-CAM)](#firmware-setup--flashing-esp32-cam)
+12. [Operating Modes & Five-Bin Setup](#operating-modes--five-bin-setup)
+13. [API & Communication Protocol](#api--communication-protocol)
+14. [Vision Classifier Calibration (M3 / M4)](#vision-classifier-calibration-m3--m4)
+15. [Bench Commissioning & Safety Checklist](#bench-commissioning--safety-checklist)
+16. [Troubleshooting](#troubleshooting)
+17. [Known Limitations](#known-limitations)
+18. [Further Documentation](#further-documentation)
 
 ---
 
