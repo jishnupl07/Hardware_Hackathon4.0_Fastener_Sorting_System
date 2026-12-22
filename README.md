@@ -10,7 +10,7 @@ An integrated **M3 / M4 fastener sorting and kitting machine** combining a custo
 
 ![Team Photo](docs/images/team-photo.jpg)
 
-**Team of Computer Science Department from SSN College of Engineering.**
+**SSN College of Engineering.**
 
 ---
 
